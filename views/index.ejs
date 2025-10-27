@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><%= title %></h1>
+            <p class="subtitle"><%= message %></p>
+        </header>
+
+        <main>
+            <section class="endpoints-section">
+                <h2>🔌 Endpoints Disponibles</h2>
+                
+                <div class="endpoint-card">
+                    <h3>GET /</h3>
+                    <p>Página principal (esta página)</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <h3>GET /api/test</h3>
+                    <p>Endpoint de prueba GET</p>
+                    <button onclick="testGet()">Probar</button>
+                    <pre id="result-get"></pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <h3>POST /api/test</h3>
+                    <p>Endpoint de prueba POST</p>
+                    <input type="text" id="post-input" placeholder="Ingresa datos JSON">
+                    <button onclick="testPost()">Probar</button>
+                    <pre id="result-post"></pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <h3>GET /api/users/:id</h3>
+                    <p>Obtener usuario por ID</p>
+                    <input type="number" id="user-id" placeholder="ID del usuario" value="123">
+                    <button onclick="testGetUser()">Probar</button>
+                    <pre id="result-user"></pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <h3>GET /api/search?q=término&limit=10</h3>
+                    <p>Búsqueda con query parameters</p>
+                    <input type="text" id="search-query" placeholder="Término de búsqueda" value="ejemplo">
+                    <input type="number" id="search-limit" placeholder="Límite" value="5">
+                    <button onclick="testSearch()">Probar</button>
+                    <pre id="result-search"></pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <h3>PUT /api/test/:id</h3>
+                    <p>Actualizar recurso</p>
+                    <input type="text" id="put-id" placeholder="ID" value="1">
+                    <input type="text" id="put-data" placeholder="Datos JSON">
+                    <button onclick="testPut()">Probar</button>
+                    <pre id="result-put"></pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <h3>DELETE /api/test/:id</h3>
+                    <p>Eliminar recurso</p>
+                    <input type="text" id="delete-id" placeholder="ID" value="1">
+                    <button onclick="testDelete()">Probar</button>
+                    <pre id="result-delete"></pre>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h2>ℹ️ Información del Servidor</h2>
+                <p><strong>Node Version:</strong> <span id="node-version"></span></p>
+                <p><strong>Puerto:</strong> <%= process.env.PORT || 3000 %></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Servidor Express con EJS - 2025</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
